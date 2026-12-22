@@ -129,6 +129,7 @@ can_sleep = false
 lock_rotation = true
 linear_velocity = Vector2(2.3186055e-06, 6.7525366e-07)
 script = ExtResource("4_pf8a1")
+vida_maxima = 100
 objetivo = NodePath("../RigidBody2D_enemy/CollisionShape2D_mango_enemy")
 
 [node name="Sprite2D" type="Sprite2D" parent="RigidBody2D3_Monito2_player" unique_id=1200101835]
@@ -214,6 +215,7 @@ can_sleep = false
 lock_rotation = true
 linear_velocity = Vector2(2.3186055e-06, 6.7525366e-07)
 script = ExtResource("8_e6tys")
+vida_maxima = 100
 objetivo = NodePath("../RigidBody2D_player/CollisionShape2D_mango_player")
 
 [node name="Sprite2D" type="Sprite2D" parent="RigidBody2D3_Monito_enmemy" unique_id=1449139749]
