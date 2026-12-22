@@ -1,0 +1,53 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot-specific ignores
+.import/
+export.cfg
+export_presets.cfg
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono / C# (por si se agregan scripts en C# en el futuro)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Exports / builds
+/build/
+/builds/
+/export/
+/exports/
+*.exe
+*.pck
+*.zip
+*.apk
+*.aab
+*.ipa
+*.app
+*.dmg
+
+# Archivos temporales y del sistema operativo
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.swp
+*~
+
+# IDEs / editores
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Logs
+*.log

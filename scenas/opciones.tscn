@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://qtbb4j565c64"]
+
+[ext_resource type="Script" uid="uid://c62s3o2wujew3" path="res://scripts/menu_opciones.gd" id="1_ckfs5"]
+
+[node name="Control" type="Control" unique_id=196044226]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ckfs5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2062864280]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ColorRect" unique_id=1037191036]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -361.0
+offset_top = 40.0
+offset_right = 361.0
+offset_bottom = 143.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer2" unique_id=369920608]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "Opciones"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=1325500787]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 62.0
+offset_top = -152.99994
+offset_right = 372.0
+offset_bottom = 153.0
+grow_vertical = 2
+theme_override_constants/separation = 45
+
+[node name="opciones" type="Button" parent="ColorRect/VBoxContainer" unique_id=934746298]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Opciones"
+
+[node name="opciones 2" type="Button" parent="ColorRect/VBoxContainer" unique_id=1394436398]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Opciones 2"
+
+[node name="opciones 3" type="Button" parent="ColorRect/VBoxContainer" unique_id=459553388]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Opciones 3"
+
+[node name="volver" type="Button" parent="ColorRect/VBoxContainer" unique_id=1495491487]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Volver"
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/volver" to="." method="_on_volver_pressed"]

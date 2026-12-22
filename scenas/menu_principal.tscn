@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://268cow07c8cx"]
+
+[ext_resource type="Script" uid="uid://caecfdm5qchxm" path="res://scripts/menu_principal.gd" id="1_ps8sp"]
+
+[node name="Menu" type="Control" unique_id=288303602]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ps8sp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=127125391]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=263186086]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 62.0
+offset_top = -152.99994
+offset_right = 372.0
+offset_bottom = 153.0
+grow_vertical = 2
+theme_override_constants/separation = 45
+
+[node name="jugar" type="Button" parent="ColorRect/VBoxContainer" unique_id=230932397]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Jugar"
+
+[node name="opciones" type="Button" parent="ColorRect/VBoxContainer" unique_id=1535685468]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Opciones"
+
+[node name="salir" type="Button" parent="ColorRect/VBoxContainer" unique_id=220420207]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Salir"
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/jugar" to="." method="_on_jugar_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/opciones" to="." method="_on_opciones_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/salir" to="." method="_on_salir_pressed"]

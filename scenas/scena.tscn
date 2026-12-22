@@ -1,0 +1,267 @@
+[gd_scene format=3 uid="uid://bs4dedef6bjpo"]
+
+[ext_resource type="Script" uid="uid://bgykk34ovx8tm" path="res://scripts/scena.gd" id="1_p7coy"]
+[ext_resource type="Texture2D" uid="uid://c45vccpkahh5l" path="res://sprites/Paisaje Pixel.jpg" id="1_tu0wy"]
+[ext_resource type="Script" uid="uid://k5rf5b8uh16x" path="res://scenas/camera_2d_player.gd" id="2_cu7x6"]
+[ext_resource type="Script" uid="uid://bfdgcf5c847gi" path="res://scripts/character_body_2d.gd" id="2_p7coy"]
+[ext_resource type="Script" uid="uid://dom3ogy4fgcdv" path="res://scripts/area_2d__daño.gd" id="3_cu7x6"]
+[ext_resource type="Script" uid="uid://c1w3wmm36eoaw" path="res://scripts/vida_aliado.gd" id="4_pf8a1"]
+[ext_resource type="Shader" uid="uid://d31pn407fv34m" path="res://shaders/outline.gdshader" id="5_uwcri"]
+[ext_resource type="Texture2D" uid="uid://dbmmychfqsnri" path="res://icon.svg" id="6_gydj2"]
+[ext_resource type="Script" uid="uid://b3q3bxeq0cq57" path="res://scripts/enemy_arma.gd" id="7_rifo2"]
+[ext_resource type="Script" uid="uid://cjbf1yk3sme8e" path="res://scripts/vida.gd" id="8_e6tys"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k4o3u"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k4o3u"]
+size = Vector2(51, 62)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g57uw"]
+radius = 0.39498186
+height = 17.435902
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7qn58"]
+radius = 0.605639
+height = 19.829062
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fdxq4"]
+resource_local_to_scene = true
+shader = ExtResource("5_uwcri")
+shader_parameter/color_borde = Color(0.9696924, 0.9696924, 0.9696924, 1)
+shader_parameter/grosor = 20.3650009673375
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00sf7"]
+size = Vector2(21, 22)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1gow1"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmyc3"]
+size = Vector2(51, 62)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8m7se"]
+radius = 0.39498186
+height = 17.435902
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vvp0p"]
+radius = 0.605639
+height = 19.829062
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t8huw"]
+size = Vector2(5204, 187.36719)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7qn58"]
+size = Vector2(184.96191, 2310)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vw70m"]
+resource_local_to_scene = true
+shader = ExtResource("5_uwcri")
+shader_parameter/color_borde = Color(0.011764706, 0.011764706, 0.011764706, 1)
+shader_parameter/grosor = 20.3650009673375
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7coy"]
+bg_color = Color(0.64101374, 0.44420305, 0.41933176, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.033853278, 0.033853278, 0.033853274, 0.4392157)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 10
+
+[node name="Node2D" type="Node2D" unique_id=672119940]
+script = ExtResource("1_p7coy")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1640803254 node_paths=PackedStringArray("objetivo")]
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 1.0
+script = ExtResource("2_cu7x6")
+objetivo = NodePath("../RigidBody2D_player")
+
+[node name="PaisajePixel_MAP" type="Sprite2D" parent="." unique_id=539987638]
+show_behind_parent = true
+position = Vector2(13.500305, 441.25003)
+scale = Vector2(6.92799, 4.7330914)
+texture = ExtResource("1_tu0wy")
+
+[node name="RigidBody2D_player" type="RigidBody2D" parent="." unique_id=817783757 groups=["espada_player"]]
+position = Vector2(351, 306)
+input_pickable = true
+mass = 30.0
+gravity_scale = 4.0
+center_of_mass_mode = 1
+center_of_mass = Vector2(0, -30)
+script = ExtResource("2_p7coy")
+
+[node name="Sprite2D_player" type="Sprite2D" parent="RigidBody2D_player" unique_id=1512494165]
+position = Vector2(-1, -26)
+scale = Vector2(0.328125, 1.40625)
+texture = SubResource("CompressedTexture2D_k4o3u")
+
+[node name="CollisionShape2D_mango_player" type="CollisionShape2D" parent="RigidBody2D_player" unique_id=1676819073]
+position = Vector2(0.5, 30)
+shape = SubResource("RectangleShape2D_k4o3u")
+
+[node name="CollisionShape2D_Area_de_espada_player" type="CollisionShape2D" parent="RigidBody2D_player" unique_id=171536187]
+position = Vector2(-1, -53.999992)
+scale = Vector2(32.489, -5)
+shape = SubResource("CapsuleShape2D_g57uw")
+
+[node name="Area2D_Daño_player" type="Area2D" parent="RigidBody2D_player" unique_id=1823518259]
+scale = Vector2(6.93, -1.25)
+script = ExtResource("3_cu7x6")
+
+[node name="CollisionShape2D_Filo_player" type="CollisionShape2D" parent="RigidBody2D_player/Area2D_Daño_player" unique_id=1424417599]
+position = Vector2(-0.14430016, 48)
+scale = Vector2(5.855, 5)
+shape = SubResource("CapsuleShape2D_7qn58")
+
+[node name="RigidBody2D3_Monito2_player" type="RigidBody2D" parent="." unique_id=89505070 node_paths=PackedStringArray("objetivo") groups=["monito_player"]]
+position = Vector2(728, 285)
+mass = 0.5
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+linear_velocity = Vector2(2.3186055e-06, 6.7525366e-07)
+script = ExtResource("4_pf8a1")
+objetivo = NodePath("../RigidBody2D_enemy/CollisionShape2D_mango_enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D3_Monito2_player" unique_id=1200101835]
+material = SubResource("ShaderMaterial_fdxq4")
+position = Vector2(-0.4999981, -0.5000019)
+scale = Vector2(0.16406259, 0.16406259)
+texture = ExtResource("6_gydj2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D3_Monito2_player" unique_id=1958408629]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_00sf7")
+
+[node name="BarraVida_aliado" type="ProgressBar" parent="RigidBody2D3_Monito2_player" unique_id=787039065]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.0
+offset_top = -38.0
+offset_right = 27.0
+offset_bottom = -11.0
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="RigidBody2D_enemy" type="RigidBody2D" parent="." unique_id=2146611623]
+position = Vector2(-450, -283)
+input_pickable = true
+mass = 30.0
+gravity_scale = 4.0
+center_of_mass_mode = 1
+center_of_mass = Vector2(0, -30)
+script = ExtResource("7_rifo2")
+
+[node name="Sprite2D_enemy" type="Sprite2D" parent="RigidBody2D_enemy" unique_id=566111105]
+position = Vector2(-1, -26)
+scale = Vector2(0.328125, 1.40625)
+texture = SubResource("CompressedTexture2D_1gow1")
+
+[node name="CollisionShape2D_mango_enemy" type="CollisionShape2D" parent="RigidBody2D_enemy" unique_id=136072917]
+position = Vector2(0.5, 30)
+shape = SubResource("RectangleShape2D_fmyc3")
+
+[node name="CollisionShape2D_Area_de_espada_enemy" type="CollisionShape2D" parent="RigidBody2D_enemy" unique_id=1454729065]
+position = Vector2(-1, -53.999992)
+scale = Vector2(32.489, -5)
+shape = SubResource("CapsuleShape2D_8m7se")
+
+[node name="Area2D_Daño_enemy" type="Area2D" parent="RigidBody2D_enemy" unique_id=1358936942]
+scale = Vector2(6.93, -1.25)
+script = ExtResource("3_cu7x6")
+
+[node name="CollisionShape2D_Filo_enemy" type="CollisionShape2D" parent="RigidBody2D_enemy/Area2D_Daño_enemy" unique_id=1634244680]
+position = Vector2(-0.14430016, 48)
+scale = Vector2(5.855, 5)
+shape = SubResource("CapsuleShape2D_vvp0p")
+
+[node name="limite de MAPA" type="StaticBody2D" parent="." unique_id=2108300085]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="limite de MAPA" unique_id=304110499]
+position = Vector2(-7, 1512)
+shape = SubResource("RectangleShape2D_t8huw")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="limite de MAPA" unique_id=1429099739]
+position = Vector2(29, -631.6836)
+shape = SubResource("RectangleShape2D_t8huw")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="limite de MAPA" unique_id=971295079]
+position = Vector2(-2624.519, 427)
+shape = SubResource("RectangleShape2D_7qn58")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="limite de MAPA" unique_id=1942546328]
+position = Vector2(2647, 438)
+shape = SubResource("RectangleShape2D_7qn58")
+metadata/_edit_lock_ = true
+
+[node name="RigidBody2D3_Monito_enmemy" type="RigidBody2D" parent="." unique_id=576033114 node_paths=PackedStringArray("objetivo")]
+position = Vector2(-735, -299)
+mass = 0.5
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+linear_velocity = Vector2(2.3186055e-06, 6.7525366e-07)
+script = ExtResource("8_e6tys")
+objetivo = NodePath("../RigidBody2D_player/CollisionShape2D_mango_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D3_Monito_enmemy" unique_id=1449139749]
+material = SubResource("ShaderMaterial_vw70m")
+position = Vector2(-0.4999981, -0.5000019)
+scale = Vector2(0.16406259, 0.16406259)
+texture = ExtResource("6_gydj2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D3_Monito_enmemy" unique_id=1072659453]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_00sf7")
+
+[node name="BarraVida_enemy" type="ProgressBar" parent="RigidBody2D3_Monito_enmemy" unique_id=2099710790]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.0
+offset_top = -38.0
+offset_right = 27.0
+offset_bottom = -11.0
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=749056283]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1004390358]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -172.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_p7coy")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer/PanelContainer" unique_id=935838777]
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/PanelContainer/SubViewportContainer" unique_id=1342048087]
+handle_input_locally = false
+size = Vector2i(270, 162)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1701676456]
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 15.0

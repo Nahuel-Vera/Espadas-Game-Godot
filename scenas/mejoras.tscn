@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://dgww3ksp3gxm3"]
+
+[ext_resource type="Script" uid="uid://ddwle5dnuekhe" path="res://scripts/mejoras.gd" id="1_kayrm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sw66"]
+bg_color = Color(0.6268041, 0.14412269, 9.62615e-08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p55yw"]
+bg_color = Color(0.23531753, 0.24187595, 0.7002037, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjdmb"]
+bg_color = Color(0.09356212, 0.3230668, 0, 1)
+
+[node name="CanvasLayer_Mejoras" type="CanvasLayer" unique_id=535657763]
+script = ExtResource("1_kayrm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=769540666]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="Label_mejoras" type="Label" parent="ColorRect" unique_id=826245163]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -225.0
+offset_right = 225.0
+offset_bottom = 103.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 45
+text = "Mejoras"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="HBoxContainer" parent="ColorRect" unique_id=383406750]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -959.25
+offset_top = -209.5
+offset_right = 959.25
+offset_bottom = 209.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="opciones" type="Button" parent="ColorRect/VBoxContainer" unique_id=2078251719]
+custom_minimum_size = Vector2(450, 600)
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_8sw66")
+text = "Opcion 1"
+
+[node name="opciones2" type="Button" parent="ColorRect/VBoxContainer" unique_id=2115046884]
+custom_minimum_size = Vector2(450, 600)
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_p55yw")
+text = "Opcion 2"
+
+[node name="opciones3" type="Button" parent="ColorRect/VBoxContainer" unique_id=1970921968]
+custom_minimum_size = Vector2(450, 600)
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_fjdmb")
+text = "Opcion 3"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ColorRect" unique_id=1310104055]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -225.0
+offset_top = -75.0
+offset_right = 225.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="ColorRect/VBoxContainer2" unique_id=588054399]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "Salir"
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/opciones" to="." method="_on_opciones_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/opciones2" to="." method="_on_opciones_2_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/opciones3" to="." method="_on_opciones_3_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer2/Button" to="." method="_on_button_pressed"]
