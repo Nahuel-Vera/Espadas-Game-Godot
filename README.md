@@ -48,14 +48,3 @@ espadas/
     └── vida.gd                 # Vida, radar (16 rayos) y dash del minion enemigo
 ```
 
-## Subir a Git
-
-El archivo `.gitignore` ya está configurado para **Godot 4+** (ignora `.godot/`, `/android/`, *builds*/exportaciones, archivos temporales del sistema operativo y carpetas de IDE).
-
-```bash
-git init
-git add .
-git commit -m "Commit inicial del proyecto Espadas"
-```
-
-> **Nota:** No ignores los archivos `*.import` ni `*.uid`, ya que Godot 4 los necesita para mantener las referencias entre escenas y recursos.
