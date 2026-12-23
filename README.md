@@ -39,13 +39,13 @@ espadas/
 │   ├── opciones.tscn           # Menú de opciones
 │   └── camera_2d_player.gd     # Cámara de seguimiento
 └── scripts/
-    ├── DatosJuego.gd           # Autoload con el estado de rondas y mejoras
-    ├── menu_principal.gd       # Lógica del menú principal
-    ├── menu_opciones.gd        # Lógica del menú de opciones
-    ├── scena.gd                # Flujo de la arena, minicámara y fin de ronda
-    ├── mejoras.gd              # Pool y aplicación de mejoras
-    ├── vida_aliado.gd          # Vida, radar (16 rayos) y dash del minion aliado
-    └── vida.gd                 # Vida, radar (16 rayos) y dash del minion enemigo
+	├── DatosJuego.gd           # Autoload con el estado de rondas y mejoras
+	├── menu_principal.gd       # Lógica del menú principal
+	├── menu_opciones.gd        # Lógica del menú de opciones
+	├── scena.gd                # Flujo de la arena, minicámara y fin de ronda
+	├── mejoras.gd              # Pool y aplicación de mejoras
+	├── vida_aliado.gd          # Vida, radar (16 rayos) y dash del minion aliado
+	└── vida.gd                 # Vida, radar (16 rayos) y dash del minion enemigo
 ```
 
 ## Como Jugar

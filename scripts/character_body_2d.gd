@@ -4,7 +4,7 @@ var agarrado = false
 var punto_agarre_local: Vector2 = Vector2.ZERO
 
 # Ajustá estos valores en el Inspector:
-@export var fuerza_agarre: float = 50.0         # Qué tan fuerte sigue al mouse (más bajo = más pesada)
+@export var fuerza_agarre: float = 350.0         # Qué tan fuerte sigue al mouse (más bajo = más pesada)
 @export var amortiguacion: float = 0.82         # Evita que rebote como un yo-yo (0.8 a 0.95)
 @export var velocidad_soltar: float = 2500.0    # Si supera esto al moverla, se suelta de la mano
 @export var velocidad_tope_en_mano: float = 3000.0 # Tope máximo SOLO mientras la tenés agarrada

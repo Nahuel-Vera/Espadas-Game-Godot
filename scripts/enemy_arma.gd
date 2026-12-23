@@ -32,8 +32,8 @@ var vida = 100
 @export var duracion_acecho_max: float = 3.2
 
 # Límites del mapa y margen para que no toque las paredes:
-@export var limite_mapa_min: Vector2 = Vector2(-960.0, -536.0)
-@export var limite_mapa_max: Vector2 = Vector2(960.0, 540.0)
+@export var limite_mapa_min: Vector2 = Vector2(-2532.0, -538.0)
+@export var limite_mapa_max: Vector2 = Vector2(2554.0, 1418.0)
 @export var margen_seguridad_pared: float = 150.0
 
 # Ajustes de ATAQUE CIRCULAR:
@@ -230,6 +230,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D):
 	if agarrado:
 		if state.linear_velocity.length() > velocidad_tope_en_mano:
 			state.linear_velocity = state.linear_velocity.limit_length(velocidad_tope_en_mano)
+		state.angular_velocity = clamp(state.angular_velocity, -14.0, 14.0)
 
 func elegir_nueva_velocidad():
 	velocidad_desplazamiento_objetivo = randf_range(velocidad_desplazamiento_min, velocidad_desplazamiento_max)
@@ -247,16 +248,19 @@ func actualizar_objetivo_persecucion(pos_jugador: Vector2, delta: float):
 	
 	match estado_actual:
 		EstadoIA.ATACANDO:
+			print("atacando enemiga")
 			# Se lanza encima del jugador
 			destino = pos_jugador + (dir_desde_jugador * 20.0)
 			
 		EstadoIA.ACECHANDO:
+			print("acechando enemiga")
 			# Mantiene una distancia media y rota lateralmente alrededor de la presa
 			var angulo_rodeo = 0.85 * direccion_rodeo_acecho * delta
 			var dir_rodeando = dir_desde_jugador.rotated(angulo_rodeo)
 			destino = pos_jugador + (dir_rodeando * distancia_acecho)
 			
 		EstadoIA.GUARDIA:
+			print("guardia | dist=", int(centro_orbita_actual.distance_to(pos_jugador)), " | obj=", centro_orbita_objetivo)
 			destino = pos_jugador + (dir_desde_jugador * distancia_ideal_combate)
 	
 	centro_orbita_objetivo = destino.clamp(min_seguro, max_seguro)

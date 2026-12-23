@@ -3,7 +3,7 @@ extends RigidBody2D
 
 # --- Variables de Vida ---
 @onready var barra_vida: ProgressBar = $BarraVida_enemy
-@export var vida_maxima: int = 100
+@export var vida_maxima: int = 50
 var vida_actual: int
 
 # --- Variables de Movimiento ---
