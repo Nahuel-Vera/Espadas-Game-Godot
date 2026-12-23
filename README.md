@@ -48,3 +48,6 @@ espadas/
     └── vida.gd                 # Vida, radar (16 rayos) y dash del minion enemigo
 ```
 
+## Como Jugar
+
+El juego sera agarrando la espada desde el mango. Faltan mejoras y hacer las imagenes, estas son las bases
